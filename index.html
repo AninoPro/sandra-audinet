@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Sandra Audinet, orthographothérapeute à Chatou. Accompagnement Cap'ELOdys en lecture, orthographe et graphie pour enfants et adolescents." />
+  <title>Sandra Audinet — Orthographothérapeute à Chatou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vert: #6aa84f;
+      --vert-fonce: #558a3d;
+      --bleu-vert: rgb(69, 129, 142);
+      --bleu-vert-fonce: #3a6f7a;
+      --encre: #111;
+      --encre-muted: #3d3d3d;
+      --fond: #faf8f4;
+      --fond-alt: #f0ebe2;
+      --blanc: #fff;
+      --ombre: 0 18px 50px rgba(17, 17, 17, 0.08);
+      --radius: 14px;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--encre);
+      background: var(--fond);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--bleu-vert-fonce); }
+    a:focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip:focus {
+      left: 16px;
+      top: 16px;
+      width: auto;
+      height: auto;
+      padding: 10px 16px;
+      background: var(--blanc);
+      border-radius: 8px;
+      z-index: 1000;
+      box-shadow: var(--ombre);
+    }
+
+    /* Fond atmosphère */
+    .page-bg {
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(106, 168, 79, 0.12), transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, rgba(69, 129, 142, 0.1), transparent 50%),
+        var(--fond);
+    }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+    }
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand strong {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--bleu-vert);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      justify-content: flex-end;
+    }
+    nav a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      color: var(--encre-muted);
+      font-weight: 700;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    nav a:hover {
+      color: var(--vert-fonce);
+      border-color: var(--vert);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+      color: var(--blanc);
+      box-shadow: 0 10px 28px rgba(106, 168, 79, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 36px rgba(106, 168, 79, 0.4); }
+    .btn-secondary {
+      background: var(--blanc);
+      color: var(--bleu-vert-fonce);
+      border: 2px solid rgba(69, 129, 142, 0.35);
+    }
+    .btn-secondary:hover { border-color: var(--bleu-vert); background: rgba(69, 129, 142, 0.06); }
+
+    /* Accueil : bandeau titre + chapô + CTA, puis bande portrait | carte */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .hero-intro {
+      width: 100%;
+    }
+    .hero-band {
+      display: grid;
+      grid-template-columns: minmax(200px, 38%) minmax(0, 1fr);
+      gap: 32px 40px;
+      align-items: stretch;
+    }
+    .hero-photo {
+      margin: 0;
+      border-radius: calc(var(--radius) + 8px);
+      overflow: hidden;
+      box-shadow: var(--ombre);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+      background: var(--blanc);
+      align-self: start;
+      width: 100%;
+      max-width: 400px;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 3 / 4;
+      max-height: min(50vh, 440px);
+    }
+    .hero-band-aside {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      align-self: stretch;
+    }
+    .hero-band .hero-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex-shrink: 0;
+    }
+    .pill-list--hero {
+      margin: 0;
+      margin-top: auto;
+      padding-top: 20px;
+    }
+    .media-figure {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(17, 17, 17, 0.08);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+      background: var(--blanc);
+    }
+    .media-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .media-figure figcaption {
+      padding: 12px 16px 14px;
+      font-size: 0.88rem;
+      color: var(--encre-muted);
+      background: rgba(250, 248, 244, 0.95);
+      border-top: 1px solid rgba(17, 17, 17, 0.06);
+    }
+    .capelodys-brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    /* Bloc Cabinet : titre + logo, puis texte + schéma en deux colonnes */
+    .cabinet-container {
+      margin-bottom: 36px;
+    }
+    .cabinet-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 44%);
+      gap: 32px 40px;
+      align-items: start;
+    }
+    .cabinet-header-main {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+    /* Ligne « Cabinet » + logo sur une même ligne si la place le permet */
+    .cabinet-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 28px;
+      margin: 0;
+    }
+    .cabinet-content .section-title {
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .capelodys-brand--cabinet {
+      justify-content: flex-start;
+      margin: 0;
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+    .capelodys-brand--cabinet img {
+      max-width: min(220px, 100%);
+    }
+    .cabinet-header-main .section-intro {
+      max-width: none;
+      margin: 0;
+    }
+    .cabinet-header .cap-schema-figure {
+      max-width: 100%;
+      margin: 0;
+    }
+    @media (max-width: 900px) {
+      .cabinet-header {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .cabinet-header .cap-schema-figure {
+        max-width: min(720px, 100%);
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+    .capelodys-brand img {
+      max-width: min(280px, 100%);
+      height: auto;
+      display: block;
+    }
+
+    /* Schéma Cap’ELOdys : aperçu lisible + ouverture plein format au clic */
+    .cap-schema-figure {
+      max-width: min(720px, 100%);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cap-schema-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border-radius: calc(var(--radius) - 2px);
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .cap-schema-link:hover {
+      box-shadow: 0 10px 36px rgba(69, 129, 142, 0.22);
+    }
+    .cap-schema-link:active {
+      transform: scale(0.995);
+    }
+    .cap-schema-link:focus-visible {
+      outline: 3px solid var(--vert);
+      outline-offset: 3px;
+    }
+    .cap-schema-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: min(46vh, 400px);
+      min-height: 180px;
+      padding: 14px 16px 18px;
+      background: linear-gradient(180deg, var(--blanc) 0%, var(--fond-alt) 100%);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+    }
+    .cap-schema-preview img {
+      max-width: 100%;
+      max-height: min(42vh, 360px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .cap-schema-preview {
+        max-height: min(40vh, 320px);
+        padding: 10px 12px 14px;
+      }
+      .cap-schema-preview img {
+        max-height: min(36vh, 280px);
+      }
+    }
+    .nav-cta-mobile-item { display: none; }
+    @media (max-width: 900px) {
+      .hero { padding-top: 32px; gap: 28px; }
+      .hero-band {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero-band-aside {
+        align-self: stretch;
+      }
+      .pill-list--hero {
+        margin-top: 12px;
+        padding-top: 0;
+      }
+      .hero-photo {
+        max-width: min(400px, 100%);
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-photo img { max-height: none; aspect-ratio: 4 / 5; }
+      .header-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "brand toggle"
+          "nav nav";
+        align-items: center;
+        gap: 12px 16px;
+      }
+      .brand { grid-area: brand; min-width: 0; }
+      #nav-toggle { grid-area: toggle; justify-self: end; margin-left: 0; }
+      #nav { grid-area: nav; width: 100%; }
+      .header-cta-desktop { display: none; }
+      .nav-cta-mobile-item { display: block; }
+      nav ul:not(.is-open) { display: none; }
+      .nav-toggle { display: flex !important; }
+      nav ul.is-open {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        padding: 12px 0 0;
+        gap: 4px;
+      }
+      .nav-cta-mobile {
+        width: 100%;
+        justify-content: center;
+        margin-top: 8px;
+        padding: 12px 18px;
+        font-size: 0.9rem;
+      }
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+      margin-left: auto;
+    }
+    .nav-toggle span {
+      width: 22px;
+      height: 2px;
+      background: var(--encre);
+      border-radius: 2px;
+    }
+
+    .hero h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
+    }
+    .hero .lead {
+      font-size: 1.12rem;
+      color: var(--encre-muted);
+      margin: 0 0 28px;
+      max-width: min(62ch, 100%);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 18px;
+    }
+    .hero-cta-primaire {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .hero-cta-sep {
+      width: 1px;
+      align-self: stretch;
+      min-height: 2.75rem;
+      background: linear-gradient(180deg, transparent 0%, rgba(69, 129, 142, 0.35) 30%, rgba(106, 168, 79, 0.4) 50%, rgba(69, 129, 142, 0.35) 70%, transparent 100%);
+      flex-shrink: 0;
+    }
+    .hero-cta-reseaux {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .hero-cta-sep {
+        width: 100%;
+        height: 1px;
+        min-height: 0;
+        align-self: center;
+        background: rgba(17, 17, 17, 0.1);
+      }
+    }
+
+    .svg-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 10px 18px 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .social-btn:focus-visible {
+      outline: 3px solid var(--vert);
+      outline-offset: 3px;
+    }
+    .social-btn:active {
+      transform: scale(0.98);
+    }
+    .social-btn-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+    .social-btn--instagram {
+      color: #c13584;
+      background: linear-gradient(135deg, rgba(253, 244, 247, 0.95) 0%, rgba(255, 220, 128, 0.12) 45%, rgba(225, 48, 108, 0.1) 100%);
+      border-color: rgba(225, 48, 108, 0.35);
+      box-shadow: 0 4px 16px rgba(225, 48, 108, 0.12);
+    }
+    .social-btn--instagram:hover {
+      color: #a61e6b;
+      border-color: rgba(225, 48, 108, 0.55);
+      box-shadow: 0 8px 24px rgba(225, 48, 108, 0.2);
+      background: linear-gradient(135deg, #fff 0%, rgba(255, 200, 120, 0.18) 40%, rgba(253, 29, 29, 0.08) 100%);
+    }
+    .social-btn--facebook {
+      color: #1565c0;
+      background: linear-gradient(135deg, rgba(230, 242, 255, 0.95) 0%, rgba(21, 101, 192, 0.08) 100%);
+      border-color: rgba(21, 101, 192, 0.35);
+      box-shadow: 0 4px 16px rgba(21, 101, 192, 0.1);
+    }
+    .social-btn--facebook:hover {
+      color: #0d47a1;
+      border-color: rgba(21, 101, 192, 0.55);
+      box-shadow: 0 8px 24px rgba(21, 101, 192, 0.18);
+      background: linear-gradient(135deg, #fff 0%, rgba(187, 222, 251, 0.5) 100%);
+    }
+    .social-btn--compact {
+      padding: 8px 14px 8px 11px;
+      font-size: 0.85rem;
+    }
+    .social-btn--compact .social-btn-icon {
+      width: 19px;
+      height: 19px;
+    }
+
+    .hero-card {
+      background: var(--blanc);
+      border-radius: calc(var(--radius) + 6px);
+      padding: 28px;
+      box-shadow: var(--ombre);
+      border: 1px solid rgba(17, 17, 17, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--vert), var(--bleu-vert));
+    }
+    .hero-card h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.25rem;
+      margin: 0 0 12px;
+      color: var(--bleu-vert-fonce);
+    }
+    .checks {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .checks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: var(--encre);
+    }
+    .checks li::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: var(--vert);
+      flex-shrink: 0;
+    }
+
+    section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+    section.alt { background: var(--fond-alt); border-block: 1px solid rgba(17, 17, 17, 0.05); }
+    .section-title {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .section-intro {
+      max-width: 62ch;
+      color: var(--encre-muted);
+      margin: 0 0 32px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--blanc);
+      padding: 26px;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 30px rgba(17, 17, 17, 0.06);
+      border: 1px solid rgba(17, 17, 17, 0.05);
+    }
+    .card h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.2rem;
+      margin: 0 0 10px;
+      color: var(--bleu-vert-fonce);
+    }
+    .card p { margin: 0; color: var(--encre-muted); }
+
+    blockquote.quote {
+      margin: 32px 0;
+      padding: 24px 28px;
+      border-left: 4px solid var(--vert);
+      background: rgba(106, 168, 79, 0.08);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-family: Fraunces, Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--encre);
+    }
+    blockquote.quote cite {
+      display: block;
+      margin-top: 12px;
+      font-style: normal;
+      font-size: 0.95rem;
+      font-family: "Atkinson Hyperlegible", sans-serif;
+      color: var(--bleu-vert);
+      font-weight: 700;
+    }
+
+    .parcours-top {
+      display: grid;
+      grid-template-columns: minmax(180px, 32%) minmax(0, 1fr);
+      gap: 32px 40px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+    .parcours-photo {
+      margin: 0;
+      border-radius: calc(var(--radius) + 6px);
+      overflow: hidden;
+      box-shadow: var(--ombre);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+      background: var(--blanc);
+    }
+    .parcours-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 251 / 286;
+    }
+    .parcours-intro .section-title {
+      margin-top: 0;
+    }
+    .parcours-intro blockquote.quote {
+      margin: 20px 0;
+    }
+    .parcours-intro .section-intro {
+      margin-bottom: 0;
+    }
+    @media (max-width: 720px) {
+      .parcours-top {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+      .parcours-photo {
+        max-width: min(280px, 100%);
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .timeline {
+      display: grid;
+      gap: 20px;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .tl-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--vert), var(--bleu-vert));
+      color: var(--blanc);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .tl-item h4 { margin: 0 0 6px; font-size: 1.05rem; }
+    .tl-item p { margin: 0; color: var(--encre-muted); }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .pill-list li {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(69, 129, 142, 0.12);
+      color: var(--bleu-vert-fonce);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .prestations {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .prestations { grid-template-columns: 1fr; } }
+    .prest-card {
+      background: var(--blanc);
+      border-radius: var(--radius);
+      padding: 24px;
+      border-top: 4px solid var(--vert);
+      box-shadow: 0 8px 28px rgba(17, 17, 17, 0.06);
+    }
+    .prest-card:nth-child(2) { border-top-color: var(--bleu-vert); }
+    .prest-card:nth-child(3) { border-top-color: #7a9e4a; }
+    .prest-card:nth-child(4) { border-top-color: rgba(69, 129, 142, 0.75); }
+    .prest-card--full {
+      grid-column: 1 / -1;
+    }
+    #prestations .prest-card[data-blog-id] {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .prest-card-hover-more {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.15) 0%, rgba(69, 129, 142, 0.42) 48%, rgba(106, 168, 79, 0.38) 100%);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .prest-card-hover-more span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--blanc);
+      color: var(--bleu-vert-fonce);
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 28px rgba(17, 17, 17, 0.12);
+      border: 2px solid rgba(69, 129, 142, 0.25);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .prest-card-hover-more {
+        display: flex;
+      }
+      #prestations .prest-card[data-blog-id]:hover .prest-card-hover-more {
+        opacity: 1;
+      }
+      #prestations .prest-card[data-blog-id]:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 38px rgba(17, 17, 17, 0.1);
+      }
+      #prestations .prest-card[data-blog-id]:active {
+        transform: translateY(-1px);
+      }
+    }
+    .prest-card-mobile-hint {
+      display: none;
+      margin-top: auto;
+      padding-top: 18px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-top: 1px solid rgba(17, 17, 17, 0.08);
+    }
+    .prest-card-mobile-hint span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--bleu-vert-fonce);
+      letter-spacing: 0.02em;
+    }
+    .prest-card-mobile-hint span::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-right: 2px solid var(--bleu-vert);
+      border-bottom: 2px solid var(--bleu-vert);
+      transform: rotate(-45deg);
+      margin-top: -2px;
+      opacity: 0.85;
+    }
+    @media (max-width: 900px) {
+      .prest-card-mobile-hint {
+        display: flex;
+      }
+      .prest-card-hover-more {
+        display: none !important;
+      }
+      #prestations .prest-card[data-blog-id]:hover {
+        transform: none;
+        box-shadow: 0 8px 28px rgba(17, 17, 17, 0.06);
+      }
+    }
+    #prestations .prest-card[data-blog-id]:focus-visible {
+      outline: 3px solid var(--vert);
+      outline-offset: 3px;
+    }
+    .prest-card h3 { font-family: Fraunces, Georgia, serif; margin: 0 0 10px; }
+
+    .cap-banner {
+      background: linear-gradient(120deg, rgba(106, 168, 79, 0.15), rgba(69, 129, 142, 0.12));
+      border-radius: calc(var(--radius) + 4px);
+      padding: 28px 32px;
+      margin-top: 28px;
+      border: 1px solid rgba(69, 129, 142, 0.2);
+    }
+    .cap-banner p:last-child { margin-bottom: 0; }
+
+    #blog-modal {
+      border: none;
+      border-radius: calc(var(--radius) + 4px);
+      padding: 0;
+      max-width: min(42rem, 94vw);
+      width: 100%;
+      background: var(--blanc);
+      box-shadow: 0 24px 60px rgba(17, 17, 17, 0.2);
+    }
+    #blog-modal::backdrop {
+      background: rgba(17, 17, 17, 0.45);
+    }
+    .blog-modal-inner {
+      display: flex;
+      flex-direction: column;
+      max-height: min(88vh, 900px);
+    }
+    .blog-modal-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      background: var(--fond);
+    }
+    .blog-modal-header h2 {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      padding-right: 8px;
+    }
+    .blog-modal-close {
+      flex-shrink: 0;
+      margin-top: -4px;
+    }
+    .blog-modal-body {
+      overflow-y: auto;
+      padding: 20px 22px 26px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--encre-muted);
+    }
+    .blog-modal-body h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--bleu-vert-fonce);
+      margin: 1.35em 0 0.5em;
+    }
+    .blog-modal-body h3:first-child {
+      margin-top: 0;
+    }
+    .blog-modal-body p {
+      margin: 0 0 0.85em;
+    }
+    .blog-modal-body ul {
+      margin: 0 0 0.85em;
+      padding-left: 1.25em;
+    }
+    .blog-modal-body li {
+      margin-bottom: 0.35em;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.35fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .contact-grid__coord,
+    .contact-grid__adresse {
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .contact-grid .card.info-block > h3 {
+      font-family: Fraunces, Georgia, serif;
+      margin: 0 0 6px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(106, 168, 79, 0.35);
+    }
+    .contact-grid__coord dl {
+      flex: 1 1 auto;
+    }
+    .contact-grid__adresse dl {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+    }
+    .contact-grid__adresse-carte {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: 0;
+    }
+    .contact-grid__adresse-carte dd {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+    .contact-grid__adresse .map-embed {
+      flex: 1 1 auto;
+      min-height: 220px;
+      margin-top: 0;
+      aspect-ratio: unset;
+    }
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-grid__adresse .map-embed {
+        aspect-ratio: 16 / 10;
+        flex: none;
+        min-height: 220px;
+      }
+    }
+
+    .info-block dl {
+      margin: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .info-block dt {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--bleu-vert);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .info-block dd { margin: 0; font-size: 1.05rem; }
+
+    .map-embed {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 220px;
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      background: var(--fond-alt);
+    }
+    .map-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .map-external-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .social-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      align-items: center;
+    }
+    .footer-social {
+      margin: 16px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 12px;
+    }
+
+    footer {
+      padding: 40px 24px 48px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--encre-muted);
+      border-top: 1px solid rgba(17, 17, 17, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-instagram" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.65.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm7.844-10.405a1.44 1.44 0 11-2.881 0 1.44 1.44 0 012.881 0z"
+        />
+      </symbol>
+      <symbol id="icon-facebook" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M24 12.073C24 5.446 18.627 0 12 0S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+        />
+      </symbol>
+    </defs>
+  </svg>
+  <div class="page-bg">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#accueil">
+          <strong>Sandra Audinet</strong>
+          <span>Orthographothérapeute · Chatou</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-list" id="nav-toggle">
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Ouvrir ou fermer le menu</span>
+        </button>
+        <nav id="nav" aria-label="Navigation principale">
+          <ul id="nav-list">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#cabinet">Cabinet</a></li>
+            <li><a href="#parcours">Parcours</a></li>
+            <li><a href="#approche">Approche</a></li>
+            <li><a href="#prestations">Prestations</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="nav-cta-mobile-item"><a class="btn btn-primary nav-cta-mobile" href="#contact">Prendre contact</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-primary header-cta-desktop" href="#contact" style="padding: 10px 18px; font-size: 0.88rem;">Prendre contact</a>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section id="accueil" class="hero">
+        <div class="hero-intro">
+          <h1>Donner du sens à la lecture, à l’orthographe et à l’écriture</h1>
+          <p class="lead">
+            Dans mon cabinet <strong>Cap’Élodys</strong> à Chatou, j’accompagne enfants et adolescents avec une approche personnalisée, structurée et progressive — en tenant compte de leurs difficultés et de leur manière d’apprendre.
+          </p>
+          <div class="hero-cta">
+            <div class="hero-cta-primaire">
+              <a class="btn btn-primary" href="tel:+33623828950">Appeler le cabinet</a>
+              <a class="btn btn-secondary" href="mailto:sandraaudinet78@gmail.com?subject=Demande%20d%27informations">Écrire un e-mail</a>
+            </div>
+            <span class="hero-cta-sep" aria-hidden="true"></span>
+            <div class="hero-cta-reseaux" role="group" aria-label="Réseaux sociaux">
+              <a
+                class="social-btn social-btn--instagram"
+                href="https://www.instagram.com/sandracapelodys/"
+                rel="noopener noreferrer"
+                target="_blank"
+                aria-label="Instagram — @sandracapelodys (ouvre un nouvel onglet)"
+              >
+                <svg class="social-btn-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="#icon-instagram" />
+                </svg>
+                Instagram
+              </a>
+              <a
+                class="social-btn social-btn--facebook"
+                href="https://www.facebook.com/people/Orthographoth%C3%A9rapie-Sandra-Audinet-%C3%A0-Chatou/61586973932713/"
+                rel="noopener noreferrer"
+                target="_blank"
+                aria-label="Facebook — Orthographothérapie Sandra Audinet à Chatou (ouvre un nouvel onglet)"
+              >
+                <svg class="social-btn-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="#icon-facebook" />
+                </svg>
+                Facebook
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-band">
+          <figure class="hero-photo">
+            <img
+              src="medias/images/portrait-sandra.jpg"
+              alt="Portrait de Sandra Audinet, orthographothérapeute"
+              width="1200"
+              height="1600"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+          <div class="hero-band-aside">
+            <div class="hero-card" aria-labelledby="difficultes-titre">
+              <h2 id="difficultes-titre">Votre enfant rencontre des difficultés…</h2>
+              <ul class="checks">
+                <li>en lecture ?</li>
+                <li>en écriture ou dans le geste graphique ?</li>
+                <li>en orthographe ?</li>
+              </ul>
+              <p style="margin: 20px 0 0; color: var(--encre-muted); font-size: 0.98rem;">
+                J’accueille aussi les familles qui souhaitent <strong>comprendre</strong> ce qui bloque et proposer un accompagnement concret, respectueux du rythme de l’enfant.
+              </p>
+            </div>
+            <ul class="pill-list pill-list--hero" aria-label="Profils ou freins fréquents">
+              <li>Lecture lente</li>
+              <li>Nombreuses fautes</li>
+              <li>Écriture fatigante</li>
+              <li>Perte de confiance</li>
+              <li>Difficulté à automatiser</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="cabinet" class="alt">
+        <div class="cabinet-container">
+          <div class="cabinet-header">
+            <div class="cabinet-header-main">
+              <div class="cabinet-content">
+                <h2 class="section-title">Cabinet</h2>
+                <div class="capelodys-brand capelodys-brand--cabinet">
+                  <a href="https://www.capelodys.com/" rel="noopener noreferrer" target="_blank" aria-label="Site officiel Cap’ELOdys (nouvel onglet)">
+                    <img src="medias/site/logos/logo-cap-elodys.png" alt="Logo Cap’ELOdys — lien vers le site officiel" width="698" height="357" loading="lazy" decoding="async" />
+                  </a>
+                </div>
+              </div>
+              <p class="section-intro">
+                À Chatou, le cabinet repose sur la méthode <strong>Cap’ELOdys®</strong>&nbsp;: une approche structurée et explicite pour le <strong>déblocage scolaire</strong> lorsque les parcours plus classiques ne suffisent pas, avec des pistes adaptées aux profils et aux «&nbsp;dysfficultés&nbsp;». J’accompagne enfants et adolescents en lecture, orthographe, geste d’écriture et automatisation des apprentissages écrits — lecture lente, nombreuses fautes, fatigue à l’écrit ou perte de confiance.
+              </p>
+            </div>
+            <figure class="media-figure cap-schema-figure">
+              <a
+                class="cap-schema-link"
+                href="medias/images/visuel-explicatif.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ouvrir le schéma explicatif Cap’ELOdys en grand dans un nouvel onglet"
+              >
+                <span class="cap-schema-preview">
+                  <img
+                    src="medias/images/visuel-explicatif.jpg"
+                    alt="Schéma explicatif de la méthode Cap’ELOdys (aperçu)"
+                    width="1722"
+                    height="1626"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </a>
+            </figure>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Cadre et posture professionnelle</h3>
+            <p>Mon rôle n’est pas de « réparer » l’enfant, mais de l’aider à déployer ses possibles&nbsp;: observation fine des besoins, progression pas à pas, relation de confiance et dialogue avec les familles.</p>
+          </div>
+          <div class="card">
+            <h3>Ce que la méthode soutient</h3>
+            <p>Cap’ELOdys vise à redonner <strong>sens, clarté et sécurité</strong> dans les apprentissages du langage écrit. Selon les situations, j’intègre aussi une lecture des freins liés à la <strong>posture</strong>, au <strong>geste</strong> ou à certains <strong>réflexes archaïques</strong> lorsque cela éclaire les blocages.</p>
+          </div>
+        </div>
+        <div class="cap-banner" style="margin-top: 24px;">
+          <p><strong>Cap’ELOdys®</strong> s’adresse notamment aux difficultés du langage écrit telles que&nbsp;:</p>
+          <ul style="margin: 12px 0 0 18px; color: var(--encre-muted);">
+            <li>Problèmes d’écriture (dysgraphie, dyspraxie, crampe de l’écrivain)</li>
+            <li>Difficultés en orthographe (dysorthographie)</li>
+            <li>Difficultés en lecture (dyslexie)</li>
+          </ul>
+          <p style="margin-top: 20px;">
+            <a class="btn btn-secondary" href="https://www.capelodys.com/" rel="noopener noreferrer" target="_blank">En savoir plus sur le site Cap’ELOdys</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="parcours">
+        <div class="parcours-top">
+          <figure class="parcours-photo">
+            <img
+              src="medias/images/parcours-photo-sandra.png"
+              alt="Portrait de Sandra Audinet"
+              width="251"
+              height="286"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="parcours-intro">
+            <h2 class="section-title">Mon parcours</h2>
+            <blockquote class="quote">
+              « Lorsqu’on accepte quelqu’un tel qu’il est, alors il peut commencer à changer. »
+              <cite>— Carl Rogers —</cite>
+            </blockquote>
+            <p class="section-intro">
+              Je suis convaincue que chaque enfant fait de son mieux avec ce qu’il est à l’instant T. Après <strong>25 années d’enseignement</strong> en école maternelle, j’ai choisi d’accompagner les enfants de manière plus individualisée pour prendre le temps de comprendre ce qui freine réellement l’apprentissage.
+            </p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-badge">1</div>
+            <div>
+              <h4>Parcours d’enseignante</h4>
+              <p>Vingt-cinq ans en maternelle m’ont permis de connaître finement le développement de l’enfant, ses rythmes, ses besoins et ses fragilités — et l’importance de la confiance, de l’observation et de l’ajustement continu.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-badge">2</div>
+            <div>
+              <h4>Réorientation vers l’orthographothérapie</h4>
+              <p>Le travail en séance permet aujourd’hui d’aller au-delà des difficultés visibles et de proposer un accompagnement plus ciblé, plus respectueux du fonctionnement de chaque enfant.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-badge">3</div>
+            <div>
+              <h4>Lien avec Cap’ELOdys</h4>
+              <p>Cette méthode redonne du sens, de la clarté et de la sécurité : lecture, orthographe, automatisation des apprentissages écrits, et selon les besoins, lien entre posture, geste et disponibilité corporelle.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="approche" class="alt">
+        <h2 class="section-title">Mon approche</h2>
+        <p class="section-intro">Chaque enfant est accueilli tel qu’il est. L’accompagnement est structuré, progressif et concret, avec une attention particulière à la compréhension des difficultés et au développement de la confiance — et un dialogue régulier avec les familles.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Individualisé</h3>
+            <p>Chaque enfant avance à son rythme. Les séances s’adaptent au profil, aux besoins et aux points d’appui.</p>
+          </div>
+          <div class="card">
+            <h3>Erreurs = indices</h3>
+            <p>Les erreurs renseignent sur ce qui est compris ou non ; elles permettent d’ajuster finement l’accompagnement.</p>
+          </div>
+          <div class="card">
+            <h3>Pédagogie explicite</h3>
+            <p>Les règles, stratégies et mécanismes des apprentissages sont rendus visibles pour que l’enfant comprenne comment progresser.</p>
+          </div>
+          <div class="card">
+            <h3>Partenariat avec les parents</h3>
+            <p>Des repères clairs sur ce qui est observé et travaillé permettent d’avancer ensemble autour de l’enfant.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="prestations">
+        <h2 class="section-title">Ce que je propose</h2>
+        <p class="section-intro">Des parcours ciblés pour retrouver de l’aisance dans les apprentissages écrits.</p>
+        <div class="prestations">
+          <article
+            class="prest-card"
+            data-blog-id="lecture"
+            data-blog-title="La lecture"
+            tabindex="0"
+            role="button"
+            aria-label="Ouvrir l’article sur la lecture"
+          >
+            <h3>Lecture</h3>
+            <p>Pour les enfants qui déchiffrent difficilement, lisent lentement et peinent à accéder pleinement au sens.</p>
+            <div class="prest-card-hover-more" aria-hidden="true"><span>Voir plus</span></div>
+            <div class="prest-card-mobile-hint" aria-hidden="true"><span>Voir plus</span></div>
+          </article>
+          <article
+            class="prest-card"
+            data-blog-id="orthographe"
+            data-blog-title="L’orthographe"
+            tabindex="0"
+            role="button"
+            aria-label="Ouvrir l’article sur l’orthographe"
+          >
+            <h3>Orthographe</h3>
+            <p>Pour redonner du sens à l’orthographe et aider à construire des repères durables.</p>
+            <div class="prest-card-hover-more" aria-hidden="true"><span>Voir plus</span></div>
+            <div class="prest-card-mobile-hint" aria-hidden="true"><span>Voir plus</span></div>
+          </article>
+          <article
+            class="prest-card"
+            data-blog-id="graphie"
+            data-blog-title="La graphie"
+            tabindex="0"
+            role="button"
+            aria-label="Ouvrir l’article sur la graphie"
+          >
+            <h3>Graphie</h3>
+            <p>Pour une écriture plus lisible, plus fluide et moins coûteuse en effort.</p>
+            <div class="prest-card-hover-more" aria-hidden="true"><span>Voir plus</span></div>
+            <div class="prest-card-mobile-hint" aria-hidden="true"><span>Voir plus</span></div>
+          </article>
+          <article
+            class="prest-card prest-card--full"
+            data-blog-id="reflexes"
+            data-blog-title="Les réflexes archaïques"
+            tabindex="0"
+            role="button"
+            aria-label="Ouvrir l’article sur les réflexes archaïques"
+          >
+            <h3>Réflexes archaïques</h3>
+            <p>Lorsque c’est pertinent, j’intègre l’observation de certains réflexes archaïques s’ils semblent impacter l’attention, la posture, la coordination ou l’entrée dans les apprentissages.</p>
+            <div class="prest-card-hover-more" aria-hidden="true"><span>Voir plus</span></div>
+            <div class="prest-card-mobile-hint" aria-hidden="true"><span>Voir plus</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Prendre contact</h2>
+        <p class="section-intro">
+          Un <strong>premier contact téléphonique gratuit</strong> d’environ 20 minutes permet de faire connaissance et de cerner vos besoins, afin que la première séance puisse être pleinement consacrée au travail avec l’enfant. Réponse sous <strong>48 heures maximum</strong> (hors dimanche et jours fériés).
+        </p>
+        <div class="contact-grid">
+          <div class="card info-block contact-grid__coord">
+            <h3>Coordonnées</h3>
+            <dl>
+              <div>
+                <dt>Téléphone</dt>
+                <dd><a href="tel:+33623828950">06&nbsp;23&nbsp;82&nbsp;89&nbsp;50</a></dd>
+              </div>
+              <div>
+                <dt>E-mail</dt>
+                <dd><a href="mailto:sandraaudinet78@gmail.com">sandraaudinet78@gmail.com</a></dd>
+              </div>
+              <div>
+                <dt>Horaires</dt>
+                <dd>Du mercredi au samedi, 9&nbsp;h à 19&nbsp;h</dd>
+              </div>
+              <div>
+                <dt>Réseaux sociaux</dt>
+                <dd>
+                  <ul class="social-links">
+                    <li>
+                      <a
+                        class="social-btn social-btn--instagram social-btn--compact"
+                        href="https://www.instagram.com/sandracapelodys/"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        aria-label="Instagram — @sandracapelodys (nouvel onglet)"
+                      >
+                        <svg class="social-btn-icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <use href="#icon-instagram" />
+                        </svg>
+                        Instagram
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        class="social-btn social-btn--facebook social-btn--compact"
+                        href="https://www.facebook.com/people/Orthographoth%C3%A9rapie-Sandra-Audinet-%C3%A0-Chatou/61586973932713/"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        aria-label="Facebook — page professionnelle (nouvel onglet)"
+                      >
+                        <svg class="social-btn-icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <use href="#icon-facebook" />
+                        </svg>
+                        Facebook
+                      </a>
+                    </li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div class="card info-block contact-grid__adresse">
+            <h3>Adresse du cabinet</h3>
+            <dl>
+              <div>
+                <dt>Lieu</dt>
+                <dd>
+                  Espace Lumière — Bâtiment&nbsp;8<br />
+                  (locaux «&nbsp;Maternelle et Ribambelle&nbsp;»)<br />
+                  Rue Émile Pathé<br />
+                  78400 Chatou
+                </dd>
+              </div>
+              <div class="contact-grid__adresse-carte">
+                <dt>Carte</dt>
+                <dd>
+                  <div class="map-embed">
+                    <iframe
+                      title="Carte Google — Maternelle et Ribambelle, rue Émile Pathé, Chatou"
+                      src="https://www.google.com/maps?q=48.8962518,2.1514971&amp;hl=fr&amp;z=17&amp;output=embed"
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                  <a
+                    class="map-external-link"
+                    href="https://www.google.com/maps/place/Maternelle+et+Ribambelle/@48.8962518,2.1514971,17z/data=!3m1!4b1!4m6!3m5!1s0x47e66306b418cf11:0x9b46cc5f17fe7da7!8m2!3d48.8962518!4d2.1514971!16s%2Fg%2F11hd7vdszy?entry=ttu"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >Ouvrir dans Google Maps</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <p style="margin-top: 28px; text-align: center; color: var(--encre-muted); max-width: 56ch; margin-left: auto; margin-right: auto;">
+          Pour votre premier message, indiquez si possible l’âge de votre enfant, les difficultés rencontrées et vos disponibilités pour un échange — cela permet une réponse plus juste et plus utile.
+        </p>
+        <p style="text-align: center; margin-top: 20px;">
+          <a class="btn btn-primary" href="mailto:sandraaudinet78@gmail.com?subject=Contact%20orthographoth%C3%A9rapie&body=Bonjour%2C%0A%0ANom%20et%20pr%C3%A9nom%20du%20parent%20%3A%20%0A%0AT%C3%A9l%C3%A9phone%20%3A%20%0A%0APr%C3%A9nom%20et%20%C3%A2ge%2Fclasse%20de%20l%27enfant%20%3A%20%0A%0AMotif%20de%20la%20demande%20%3A%20%0A%0ADisponibilit%C3%A9s%20pour%20un%20appel%20%3A%20%0A%0A" rel="noopener">Envoyer un e-mail structuré</a>
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Sandra Audinet</strong> — orthographothérapeute · Cabinet Cap’Élodys · Chatou</p>
+      <div class="footer-social" role="group" aria-label="Réseaux sociaux">
+        <a
+          class="social-btn social-btn--instagram social-btn--compact"
+          href="https://www.instagram.com/sandracapelodys/"
+          rel="noopener noreferrer"
+          target="_blank"
+          aria-label="Instagram (nouvel onglet)"
+        >
+          <svg class="social-btn-icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <use href="#icon-instagram" />
+          </svg>
+          Instagram
+        </a>
+        <a
+          class="social-btn social-btn--facebook social-btn--compact"
+          href="https://www.facebook.com/people/Orthographoth%C3%A9rapie-Sandra-Audinet-%C3%A0-Chatou/61586973932713/"
+          rel="noopener noreferrer"
+          target="_blank"
+          aria-label="Facebook (nouvel onglet)"
+        >
+          <svg class="social-btn-icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <use href="#icon-facebook" />
+          </svg>
+          Facebook
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="blog-modal" aria-labelledby="blog-modal-title">
+    <div class="blog-modal-inner">
+      <div class="blog-modal-header">
+        <h2 id="blog-modal-title"></h2>
+        <button type="button" class="btn btn-secondary blog-modal-close">Fermer</button>
+      </div>
+      <div id="blog-modal-body" class="blog-modal-body"></div>
+    </div>
+  </dialog>
+
+  <template id="tpl-blog-lecture">
+    <div>
+      <h3>Quand lire reste difficile</h3>
+      <p>Certains enfants déchiffrent longtemps, lisent lentement, se fatiguent vite ou accèdent difficilement au sens de ce qu’ils lisent. Dans ces situations, il ne suffit pas toujours de « faire lire plus ». Mon accompagnement s’appuie sur une autre démarche&nbsp;: renforcer les bases du langage écrit pour permettre à la lecture de devenir plus sûre, plus fluide et plus porteuse de sens.</p>
+      <h3>Pourquoi la lecture peut rester difficile</h3>
+      <p>Lorsqu’un enfant lit difficilement, la difficulté ne se situe pas toujours uniquement dans l’acte de lire. Elle peut aussi être liée à des bases encore fragiles dans la maîtrise du langage écrit&nbsp;: repères orthographiques insuffisamment installés, fonctionnement du code mal compris, manque de stabilité dans la langue écrite, difficultés à organiser ce que l’on lit et ce que l’on écrit.</p>
+      <p>Dans ce cas, faire lire davantage ne suffit pas toujours à lever les obstacles.</p>
+      <h3>Mon approche</h3>
+      <p>Je ne propose pas un entraînement à la lecture au sens classique. En séance, je travaille plutôt ce qui soutient la lecture en profondeur&nbsp;: l’orthographe lexicale, la structuration de la langue écrite, la grammaire et la conjugaison.</p>
+      <p>Ce travail permet à l’enfant de mieux comprendre comment fonctionne l’écrit. Peu à peu, il construit des repères plus stables, plus explicites et plus durables. Et lorsque ces bases se consolident, la lecture devient souvent plus juste, moins coûteuse et plus accessible dans le sens.</p>
+      <h3>Une démarche fondée sur l’observation et la compréhension</h3>
+      <p>Cette approche s’inscrit dans une réflexion pédagogique qui s’est construite à partir d’observations de terrain, de formations approfondies et de travaux menés autour de l’apprentissage du langage écrit.</p>
+      <p>Elle rejoint l’idée que, pour certains enfants, il est plus efficace de reconstruire les fondations de la langue écrite que de multiplier les exercices de lecture sans travailler ce qui les soutient réellement.</p>
+      <h3>Ce que cela peut aider à améliorer</h3>
+      <p>Ce travail peut aider l’enfant à&nbsp;:</p>
+      <ul>
+        <li>mieux comprendre le fonctionnement de l’écrit&nbsp;;</li>
+        <li>accéder à des repères plus stables&nbsp;;</li>
+        <li>lire avec moins d’effort&nbsp;;</li>
+        <li>mieux accéder au sens&nbsp;;</li>
+        <li>reprendre confiance dans ses capacités.</li>
+      </ul>
+      <h3>Conclusion</h3>
+      <p>Chaque enfant a son propre chemin d’entrée dans le langage écrit. Lorsque la lecture reste difficile, il peut être utile de revenir à ce qui la soutient en profondeur, pour permettre des progrès plus solides et plus durables.</p>
+    </div>
+  </template>
+
+  <template id="tpl-blog-orthographe">
+    <div>
+      <h3>Redonner du sens à l’écrit</h3>
+      <p>Pour certains enfants, l’orthographe devient vite une source de confusion, d’erreurs répétées et de découragement. Ils oublient ce qu’ils ont appris, hésitent beaucoup, écrivent comme ils entendent, ou ont l’impression que l’orthographe « ne rentre jamais ».</p>
+      <p>Ces difficultés ne relèvent pas simplement d’un manque d’attention ou de travail. L’orthographe française est complexe. Elle demande de comprendre comment les mots se codent, comment ils s’organisent dans la phrase, et comment les liens entre les mots produisent du sens. Mon accompagnement vise à aider l’enfant à construire des repères plus clairs, plus logiques et plus durables.</p>
+      <h3>Comprendre l’orthographe autrement</h3>
+      <p>Je ne cherche pas seulement à corriger des fautes. J’aide l’enfant à mieux comprendre comment fonctionne l’écrit. Pour cela, je m’appuie sur une approche structurée, explicite et progressive, qui permet de remettre de l’ordre dans des apprentissages souvent perçus comme flous ou trop complexes.</p>
+      <p>L’objectif est que l’enfant puisse peu à peu&nbsp;: mieux comprendre le codage des mots&nbsp;; construire des repères stables&nbsp;; faire des liens&nbsp;; mémoriser plus durablement&nbsp;; et reprendre confiance dans ses capacités.</p>
+      <h3>L’écritoire&nbsp;: coder et recoder les mots</h3>
+      <p>J’utilise notamment l’écritoire, un outil vertical qui permet de travailler directement le codage orthographique des mots. Avec cet outil, l’enfant ne se contente pas de voir un mot juste ou faux&nbsp;: il apprend à l’écrire, à le recoder, et à comprendre comment il est construit.</p>
+      <p>L’écritoire est organisé de manière très structurée&nbsp;: pour chaque phonème, les différentes graphies sont classées de la plus courante à la moins courante. Cette organisation aide l’enfant à repérer des régularités, à construire des repères fiables et à entrer plus clairement dans la logique de l’orthographe française.</p>
+      <h3>Le tableau des phrases&nbsp;: comprendre l’organisation de la langue écrite</h3>
+      <p>J’utilise également le tableau des phrases, lui aussi placé à la verticale. Cet outil permet de travailler non plus seulement le mot isolé, mais sa place dans la phrase, sa fonction, et les liens qu’il entretient avec les autres mots. L’enfant y apprend à pointer un mot, à lui donner sa place, à observer les relations entre les groupes de mots, et à mieux comprendre comment la phrase s’organise.</p>
+      <p>Le tableau des phrases permet ainsi de rendre plus visibles et plus concrètes des notions souvent abstraites. Il soutient le travail autour du groupe nominal, des accords, des homophones grammaticaux, de la grammaire et de la conjugaison. En rendant la structure de la phrase plus lisible, il aide l’enfant à mieux comprendre ce qu’il écrit et pourquoi il l’écrit ainsi.</p>
+      <h3>Des outils pour rendre l’écrit plus accessible</h3>
+      <p>Avec l’écritoire et le tableau des phrases, l’enfant n’est plus seulement confronté à une accumulation de règles ou de corrections. Il peut observer, pointer, relier, comparer, coder, recoder, et comprendre plus finement ce qu’il fait. Ces outils permettent de rendre l’écrit plus explicite, plus organisé et plus accessible.</p>
+      <h3>Mon objectif</h3>
+      <p>Mon objectif est d’aider l’enfant à ne plus subir l’orthographe comme un empilement de difficultés, mais à y trouver progressivement des repères, une logique et des appuis solides. Quand l’écrit devient plus compréhensible, il peut aussi devenir plus stable, moins coûteux et plus rassurant.</p>
+    </div>
+  </template>
+
+  <template id="tpl-blog-graphie">
+    <div>
+      <h3>Retrouver une écriture lisible, fluide et moins coûteuse</h3>
+      <p>Pour certains enfants, écrire demande beaucoup d’efforts. L’écriture peut être peu lisible, lente, fatigante, crispée, ou encore difficile à organiser sur la ligne et dans la page. Les parents consultent souvent lorsque leur enfant tient mal son crayon, bouge surtout avec le poignet, peine à mobiliser son pouce et son épaule, respecte difficilement les lignes, ou se décourage face à l’écrit. Mon accompagnement en graphie vise à aider l’enfant à retrouver une écriture plus lisible, plus fluide, plus confortable et plus efficace.</p>
+      <h3>Quand écrire devient difficile</h3>
+      <p>Une écriture difficile ne se résume pas à un manque d’application. Elle peut être liée à plusieurs éléments&nbsp;: la posture, la tenue du crayon, la mobilité des doigts, du pouce ou de l’épaule, la coordination du geste, le repérage dans les lignes, ou encore le coût attentionnel et corporel de l’écriture. Quand écrire mobilise trop d’énergie, l’enfant se concentre sur l’effort à fournir plutôt que sur le message à transmettre. Or écrire sert d’abord à produire quelque chose de lisible, porteur de sens.</p>
+      <p>Une écriture fluide suppose non seulement un geste efficace, mais aussi des repères solides en orthographe et en grammaire. Sans cette sécurité, l’enfant hésite, copie par morceaux et perd en fluidité.</p>
+      <h3>Mon approche</h3>
+      <p>Je ne fais pas faire de longues lignes d’écriture. Mon travail consiste d’abord à installer les bases qui rendent le geste d’écriture possible et plus efficace&nbsp;: la posture, la tenue du crayon, la mobilité du pouce, le glissement de l’épaule, la motricité fine et la qualité du geste. Je propose aussi des jeux simples à refaire au quotidien, que je montre en séance, pour mobiliser le pouce et l’épaule, muscler les doigts et soutenir les progrès entre deux rendez-vous.</p>
+      <p>Ensuite, je travaille le ductus des lettres, c’est-à-dire leur chemin de formation, par groupes de gestes graphiques. L’enfant observe d’abord ce que je montre, avec une verbalisation précise&nbsp;: point de départ, trajet, geste attendu, pièges à éviter. Puis il essaie à son tour. Dès qu’une lettre est juste, on passe à la suivante. Les enchaînements plus complexes sont ensuite travaillés dans des mots porteurs de sens, et non dans des suites de lettres sans signification.</p>
+      <p>L’idée reste toujours la même&nbsp;: expliquer, donner du sens et aider l’enfant à développer son propre regard sur son tracé. Peu à peu, il apprend à reconnaître lui-même si sa lettre est réussie ou si elle doit encore être ajustée.</p>
+      <h3>Ce que je travaille en séance</h3>
+      <p>Selon les besoins de l’enfant, le travail peut porter sur la posture et l’installation, la tenue du crayon, la mobilité du pouce et de l’épaule, la motricité fine, le ductus des lettres, les groupes de gestes graphiques, le respect des lignes et des interlignes, la fluidité du geste, les enchaînements dans les mots, la lisibilité et le confort d’écriture.</p>
+      <h3>Quelques outils utilisés</h3>
+      <p>J’utilise différents supports et outils en fonction du profil de l’enfant et de l’objectif du moment&nbsp;: jeux de motricité fine, lettres géantes, crayon Grip, repères visuels comme les 2B lorsque c’est pertinent, et parfois le tableau de Mesker pour soutenir le rythme, la coordination et la fluidité du geste.</p>
+      <h3>Mon objectif</h3>
+      <p>Mon objectif n’est pas de rendre l’écriture « jolie » au sens décoratif. Il s’agit d’aider l’enfant à écrire de façon plus lisible, plus fluide et moins fatigante, pour qu’il puisse se concentrer davantage sur ce qu’il a à dire. Écrire, c’est transmettre un message. Pour cela, l’écriture doit pouvoir devenir suffisamment stable, lisible et confortable.</p>
+      <h3>Dans certaines situations</h3>
+      <p>Dans certaines situations, j’intègre aussi une observation plus large lorsque l’enfant n’avance pas comme attendu, ou lorsque les difficultés de posture et de concentration sont très importantes. Cela peut m’amener à explorer d’autres freins possibles, notamment autour de la disponibilité corporelle et attentionnelle.</p>
+    </div>
+  </template>
+
+  <template id="tpl-blog-reflexes">
+    <div>
+      <h3>Les réflexes archaïques</h3>
+      <p><strong>Une observation complémentaire au service des apprentissages.</strong> Dans certaines situations, j’intègre à mon accompagnement une observation plus globale de l’enfant, notamment lorsque des freins corporels semblent interférer avec l’attention, la posture, la coordination ou la disponibilité pour apprendre.</p>
+      <p>Cette approche vient en appui de mon travail en lecture, en orthographe et en graphie. Elle ne constitue pas, dans ma pratique, une prise en charge séparée, mais un éclairage complémentaire lorsque cela paraît pertinent.</p>
+      <h3>Pourquoi m’y intéresser&nbsp;?</h3>
+      <p>Certains enfants présentent des difficultés qui ne s’expliquent pas seulement par les apprentissages eux-mêmes. Il peut exister des fragilités dans l’organisation corporelle, posturale ou motrice qui gênent l’accès à l’écrit, la concentration, la stabilité ou la fluidité du geste.</p>
+      <p>C’est pour mieux comprendre ces situations que je me suis formée auprès de Paul Landon, à travers la formation <em>L’alphabet du mouvement</em>, qui m’a apporté un éclairage plus précis sur les liens entre mouvement, développement et apprentissages.</p>
+      <h3>Les réflexes que j’observe plus particulièrement</h3>
+      <p>Selon les situations, je peux être attentive à certains réflexes ou schèmes qui peuvent avoir un impact sur la posture, le geste, l’attention ou la coordination, notamment&nbsp;: Moro, RTL, RTAC, Babinski, spinal de Galant, agrippement palmaire et étoile à 6 branches.</p>
+      <p>L’objectif n’est pas de poser une étiquette, mais de mieux comprendre ce qui peut freiner l’enfant et d’ajuster mon accompagnement en conséquence.</p>
+      <h3>Ma manière de les intégrer</h3>
+      <p>Je ne suis pas praticienne en IMP. En revanche, cette formation m’a donné des outils concrets que j’utilise dans mes séances lorsque cela peut soutenir le travail engagé avec l’enfant. Je ne propose donc pas de séances spécifiques centrées uniquement sur les réflexes archaïques. Je les utilise comme un appui au sein des séances, en lien direct avec les besoins observés dans les apprentissages.</p>
+      <h3>Dans quel but&nbsp;?</h3>
+      <p>Lorsque cela est pertinent, ce travail intégré peut aider à soutenir la posture, la stabilité corporelle, la coordination, la disponibilité attentionnelle, le geste d’écriture, et plus largement l’accès aux apprentissages. Il s’inscrit toujours dans une démarche concrète, au service de l’enfant et de ses progrès.</p>
+      <h3>Mon cadre d’accompagnement</h3>
+      <p>Mon approche reste centrée sur les apprentissages. Les observations et outils issus de cette formation viennent enrichir ma pratique, sans se substituer à un suivi médical, paramédical ou thérapeutique lorsque celui-ci est nécessaire.</p>
+    </div>
+  </template>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Sandra Audinet — Orthographothérapie",
+    "description": "Accompagnement en lecture, orthographe et graphie pour enfants et adolescents, méthode Cap'ELOdys, Chatou.",
+    "telephone": "+33623828950",
+    "email": "sandraaudinet78@gmail.com",
+    "areaServed": "Chatou",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Espace Lumière, Bâtiment 8, Rue Émile Pathé",
+      "addressLocality": "Chatou",
+      "postalCode": "78400",
+      "addressCountry": "FR"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "09:00",
+      "closes": "19:00"
+    }
+  }
+  </script>
+  <script>
+    (function () {
+      var mq = window.matchMedia("(max-width: 900px)");
+      var toggle = document.getElementById("nav-toggle");
+      var list = document.getElementById("nav-list");
+      if (!toggle || !list) return;
+
+      function applyMq() {
+        if (mq.matches) {
+          toggle.style.display = "flex";
+        } else {
+          list.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.style.display = "none";
+        }
+      }
+      applyMq();
+      mq.addEventListener("change", applyMq);
+
+      toggle.addEventListener("click", function () {
+        var open = list.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      list.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          if (mq.matches) {
+            list.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var modal = document.getElementById("blog-modal");
+      var modalTitle = document.getElementById("blog-modal-title");
+      var modalBody = document.getElementById("blog-modal-body");
+      var prestations = document.getElementById("prestations");
+
+      function openBlogArticle(id) {
+        if (!modal || !modalTitle || !modalBody) return;
+        var tpl = document.getElementById("tpl-blog-" + id);
+        if (!tpl) return;
+        var src = document.querySelector('[data-blog-id="' + id + '"][data-blog-title]');
+        modalTitle.textContent = src ? src.getAttribute("data-blog-title") || "" : "";
+        modalBody.innerHTML = "";
+        modalBody.appendChild(tpl.content.cloneNode(true));
+        if (typeof modal.showModal === "function") {
+          modal.showModal();
+          requestAnimationFrame(function () {
+            var c = modal.querySelector(".blog-modal-close");
+            if (c) c.focus();
+          });
+        }
+      }
+
+      if (modal && modalBody) {
+        modal.addEventListener("click", function (ev) {
+          if (ev.target === modal) modal.close();
+        });
+        modal.querySelectorAll(".blog-modal-close").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            modal.close();
+          });
+        });
+      }
+
+      if (prestations) {
+        prestations.addEventListener("click", function (ev) {
+          var el = ev.target.closest("[data-blog-id]");
+          if (!el || !prestations.contains(el)) return;
+          var bid = el.getAttribute("data-blog-id");
+          if (bid) openBlogArticle(bid);
+        });
+        prestations.addEventListener("keydown", function (ev) {
+          if (ev.key !== "Enter" && ev.key !== " ") return;
+          var el = ev.target.closest("[data-blog-id]");
+          if (!el || !prestations.contains(el)) return;
+          if (ev.key === " ") ev.preventDefault();
+          var bid = el.getAttribute("data-blog-id");
+          if (bid) openBlogArticle(bid);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
