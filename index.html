@@ -25,7 +25,11 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      overflow-x: hidden;
+    }
     body {
       margin: 0;
       font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -929,11 +933,16 @@
       grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.35fr);
       gap: 28px;
       align-items: stretch;
+      min-width: 0;
+    }
+    .contact-grid > .card {
+      min-width: 0;
     }
     .contact-grid__coord,
     .contact-grid__adresse {
       height: 100%;
       min-height: 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
     }
@@ -946,18 +955,12 @@
     .contact-grid__coord dl {
       flex: 1 1 auto;
     }
-    .contact-grid__adresse dl {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      min-height: 0;
-    }
     .contact-grid__adresse-carte {
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
       min-height: 0;
+      min-width: 0;
       gap: 0;
     }
     .contact-grid__adresse-carte dd {
@@ -966,6 +969,7 @@
       flex-direction: column;
       gap: 12px;
       min-height: 0;
+      min-width: 0;
     }
     .contact-grid__adresse .map-embed {
       flex: 1 1 auto;
@@ -989,6 +993,18 @@
       display: grid;
       gap: 16px;
     }
+    /* Plus spécifique que .info-block dl : garde le flex + permet au bloc carte de ne pas déborder en largeur */
+    .contact-grid .card.contact-grid__adresse dl {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1 1 auto;
+      min-height: 0;
+      min-width: 0;
+    }
+    .contact-grid .card.contact-grid__adresse dl > div {
+      min-width: 0;
+    }
     .info-block dt {
       font-size: 0.75rem;
       text-transform: uppercase;
@@ -1003,6 +1019,7 @@
       position: relative;
       width: 100%;
       max-width: 100%;
+      min-width: 0;
       aspect-ratio: 16 / 10;
       min-height: 220px;
       margin-top: 10px;
@@ -1015,6 +1032,7 @@
       position: absolute;
       inset: 0;
       width: 100%;
+      max-width: 100%;
       height: 100%;
       border: 0;
     }
